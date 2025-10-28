@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resit Pembelian Pakaian Sekolah - SEKOLAH KEBANGSAAN TAMAN DAYA</title>
+  <style>
+    :root{--red:#c00;--light:#ffeaea}
+    body{font-family:Arial, sans-serif;background:#fff;color:#000;margin:20px}
+    .container{max-width:800px;margin:auto;border:3px solid var(--red);border-radius:10px;padding:18px}
+    .header{display:flex;align-items:center;gap:16px}
+    .logo img{width:80px;height:80px;object-fit:contain}
+    h1{flex:1;text-align:center;color:var(--red);margin:0;font-size:22px;font-weight:700;border-bottom:3px solid var(--red);padding-bottom:8px}
+    .school-info{text-align:center;margin-top:8px}
+    .meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+    .meta label{min-width:110px;font-weight:700}
+    input[type="text"], input[type="number"]{padding:6px 8px;border:1px solid #c00;border-radius:6px}
+    table{width:100%;border-collapse:collapse;margin-top:14px}
+    th,td{border:1px solid var(--red);padding:8px;text-align:center}
+    th{background:var(--light);color:var(--red)}
+    .totals{margin-top:16px;text-align:right}
+    .totals strong{display:inline-block;min-width:220px}
+    .sign{margin-top:28px}
+    .buttons{text-align:center;margin-top:18px}
+    button{background:var(--red);color:#fff;border:none;padding:10px 16px;border-radius:6px;cursor:pointer;margin:6px}
+    button:hover{opacity:0.95}
+    @media print{button{display:none} .container{border:none} input{border:none}}
+  </style>
+</head>
+<body>
+  <div class="container" id="resit">
+    <div class="header">
+      <div class="logo"><img src="SKTD.png" alt="Logo Sekolah" onerror="this.style.display='none';this.parentElement.textContent='LOGO SKTD';"></div>
+      <h1>RESIT PEMBELIAN PAKAIAN SEKOLAH</h1>
+    </div>
+
+    <div class="school-info">
+      <strong>SEKOLAH KEBANGSAAN TAMAN DAYA</strong><br/>
+      Jalan Sagu 6, 81100 Johor Bahru, Johor<br/>
+      Tarikh: <strong id="tarikh"></strong>
+    </div>
+
+    <div class="meta" style="margin-top:18px">
+      <label>No. Resit:</label>
+      <input type="text" id="noResit" readonly>
+    </div>
+
+    <div class="meta">
+      <label>Nama Murid:</label>
+      <input type="text" id="nama" style="flex:1" placeholder="Taip nama murid">
+    </div>
+
+    <div class="meta">
+      <label>Kelas / Tahun:</label>
+      <input type="text" id="kelas" style="width:200px" placeholder="Contoh: 3 Amanah">
+    </div>
+
+    <table id="tableResit">
+      <thead>
+        <tr>
+          <th>Bil</th>
+          <th>Jenis Pakaian</th>
+          <th>Kuantiti</th>
+          <th>Harga Seunit (RM)</th>
+          <th>Jumlah (RM)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-row="1" data-harga="21">
+          <td>1</td>
+          <td>Baju PE (Lengan Pendek)</td>
+          <td><input type="number" class="kuantiti" min="0" value="0" onchange="kiraJumlah(1)"></td>
+          <td>21.00</td>
+          <td class="jumlah">0.00</td>
+        </tr>
+        <tr data-row="2" data-harga="23">
+          <td>2</td>
+          <td>Baju PE (Lengan Panjang)</td>
+          <td><input type="number" class="kuantiti" min="0" value="0" onchange="kiraJumlah(2)"></td>
+          <td>23.00</td>
+          <td class="jumlah">0.00</td>
+        </tr>
+        <tr data-row="3" data-harga="22">
+          <td>3</td>
+          <td>Baju Sukan</td>
+          <td><input type="number" class="kuantiti" min="0" value="0" onchange="kiraJumlah(3)"></td>
+          <td>22.00</td>
+          <td class="jumlah">0.00</td>
+        </tr>
+        <tr data-row="4" data-harga="26">
+          <td>4</td>
+          <td>Baju KrMJ</td>
+          <td><input type="number" class="kuantiti" min="0" value="0" onchange="kiraJumlah(4)"></td>
+          <td>26.00</td>
+          <td class="jumlah">0.00</td>
+        </tr>
+        <tr data-row="5" data-harga="23">
+          <td>5</td>
+          <td>Seluar Sukan</td>
+          <td><input type="number" class="kuantiti" min="0" value="0" onchange="kiraJumlah(5)"></td>
+          <td>23.00</td>
+          <td class="jumlah">0.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <p><strong>Jumlah Keseluruhan (RM):</strong> <span id="totalKeseluruhan">0.00</span></p>
+      <p><strong>Jumlah Dibayar (RM):</strong> <input type="number" id="dibayar" value="0.00" step="0.01" onchange="kiraBaki()" style="width:120px"></p>
+      <p><strong>Baki (RM):</strong> <span id="baki">0.00</span></p>
+    </div>
+
+    <div class="sign">
+      <p><strong>Diterima oleh:</strong> ___________________________</p>
+      <p><em>(Resit dicetak oleh komputer, tidak memerlukan tandatangan)</em></p>
+    </div>
+
+    <div class="buttons">
+      <button onclick="window.print()">Cetak</button>
+      <button onclick="simpanPDF()">Simpan PDF</button>
+      <button onclick="resetForm()">Kosongkan</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    function kiraJumlah(row) {
+      const tr = document.querySelector('tr[data-row="' + row + '"]');
+      const harga = parseFloat(tr.getAttribute('data-harga')) || 0;
+      const kuantiti = parseFloat(tr.querySelector('.kuantiti').value) || 0;
+      const jumlah = harga * kuantiti;
+      tr.querySelector('.jumlah').textContent = jumlah.toFixed(2);
+      kiraKeseluruhan();
+    }
+
+    function kiraKeseluruhan() {
+      let total = 0;
+      document.querySelectorAll('#tableResit tbody tr').forEach(tr => {
+        total += parseFloat(tr.querySelector('.jumlah').textContent) || 0;
+      });
+      document.getElementById('totalKeseluruhan').textContent = total.toFixed(2);
+      kiraBaki();
+    }
+
+    function kiraBaki() {
+      const total = parseFloat(document.getElementById('totalKeseluruhan').textContent) || 0;
+      const dibayar = parseFloat(document.getElementById('dibayar').value) || 0;
+      const baki = dibayar - total;
+      const bakiEl = document.getElementById('baki');
+      bakiEl.textContent = baki.toFixed(2);
+      bakiEl.style.color = baki < 0 ? 'red' : 'black';
+    }
+
+    function resetForm() {
+      document.getElementById('nama').value = '';
+      document.getElementById('kelas').value = '';
+      document.getElementById('dibayar').value = '0.00';
+      document.querySelectorAll('.kuantiti').forEach(i => i.value = 0);
+      document.querySelectorAll('.jumlah').forEach(j => j.textContent = '0.00');
+      kiraKeseluruhan();
+    }
+
+    async function simpanPDF() {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ unit: 'pt', format: 'a4' });
+      await pdf.html(document.getElementById('resit'), {
+        callback: doc => {
+          const nama = document.getElementById('nama').value || 'resit';
+          doc.save(nama.replace(/\s+/g,'_') + '_Resit.pdf');
+        },
+        x: 20,
+        y: 20,
+        windowWidth: document.getElementById('resit').scrollWidth
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const now = new Date();
+      document.getElementById('tarikh').textContent = now.toLocaleDateString('ms-MY', {
+        day: '2-digit', month: '2-digit', year: 'numeric', weekday: 'long'
+      });
+      document.getElementById('noResit').value = 'RS' + now.getFullYear().toString().slice(-2) +
+        (now.getMonth()+1).toString().padStart(2,'0') +
+        now.getDate().toString().padStart(2,'0') +
+        '-' + now.getHours().toString().padStart(2,'0') +
+        now.getMinutes().toString().padStart(2,'0') +
+        now.getSeconds().toString().padStart(2,'0');
+      kiraKeseluruhan();
+    });
+  </script>
+</body>
+</html>
